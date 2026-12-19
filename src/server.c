@@ -465,6 +465,7 @@ void handle_client(int client) {
     sscanf(request, "%15s %255s", method, path);
 
     char *body = request + header_length;
+fprintf(stderr, "DEBUG: method=[%s], path=[%s]\n", method, path);
 
     if (strcmp(method, "OPTIONS") == 0) {
         send_message(client, 1, "Ready");
