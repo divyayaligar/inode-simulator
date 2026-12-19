@@ -466,7 +466,6 @@ char *query_string = strchr(path, '?');
 if (query_string != NULL) {
     *query_string = '\0';
 }
-    sscanf(request, "%15s %255s", method, path);
 
     char *body = request + header_length;
 fprintf(stderr, "DEBUG: method=[%s], path=[%s]\n", method, path);
