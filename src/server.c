@@ -9,8 +9,9 @@
 #include <arpa/inet.h>
 #include <stdarg.h>
 #include <ctype.h>
+#include <stdlib.h>
 
-#define PORT 8080
+int PORT = 8080;
 #define REQUEST_SIZE 8192
 #define RESPONSE_SIZE 50000
 
@@ -488,6 +489,15 @@ void handle_client(int client) {
 /* ---------- SERVER MAIN ---------- */
 
 int main(void) {
+    const char *port_env = getenv("PORT");
+
+    if (port_env != NULL && *port_env != '\0') {
+        int requested_port = atoi(port_env);
+        if (requested_port > 0 && requested_port <= 65535) {
+            PORT = requested_port;
+        }
+    }
+
     int server_fd;
     struct sockaddr_in address;
 
@@ -507,7 +517,7 @@ int main(void) {
     memset(&address, 0, sizeof(address));
 
     address.sin_family = AF_INET;
-    address.sin_addr.s_addr = inet_addr("127.0.0.1");
+    address.sin_addr.s_addr = htonl(INADDR_ANY);
     address.sin_port = htons(PORT);
 
     if (bind(server_fd, (struct sockaddr *)&address,
