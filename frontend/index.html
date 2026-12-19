@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inode File System Simulator - Visual Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <h1>💻 INODE FILE SYSTEM SIMULATOR</h1>
+        <p>Explore how directories, inodes and data blocks are connected</p>
+
+        <nav class="page-navigation">
+            <a href="index.html" class="nav-link active">🔗 Visual Explorer</a>
+            <a href="dashboard.html" class="nav-link">📊 Detailed Dashboard</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="panel inode-explorer">
+            <h2>🔍 Explore File System Internals</h2>
+            <p class="explorer-subtitle">
+                Select a file to explore its directory entry, inode and data blocks.
+            </p>
+
+            <div class="explorer-directory">
+                <h3>📁 Root Directory</h3>
+                <div id="explorerFiles" class="explorer-files">
+                    Loading files...
+                </div>
+            </div>
+
+            <div class="explorer-flow">
+
+                <div class="explorer-node directory-node">
+                    <span>📁</span>
+                    <strong>Directory Entry</strong>
+                    <small id="explorerFilename">No file selected</small>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="explorer-node inode-node">
+                    <span>📋</span>
+                    <strong>Inode</strong>
+                    <small id="explorerInode">Inode: --</small>
+                    <small id="explorerSize">File size: --</small>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="pointer-section">
+                    <h3>🧭 Inode Pointer Structure</h3>
+
+                    <div class="pointer-grid">
+                        <div class="pointer-card">
+                            <strong>Direct</strong>
+                            <small id="directPointers">--</small>
+                        </div>
+
+                        <div class="pointer-card">
+                            <strong>Single Indirect</strong>
+                            <small id="singlePointer">--</small>
+                        </div>
+
+                        <div class="pointer-card">
+                            <strong>Double Indirect</strong>
+                            <small id="doublePointer">--</small>
+                        </div>
+
+                        <div class="pointer-card">
+                            <strong>Triple Indirect</strong>
+                            <small id="triplePointer">--</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="data-section">
+                    <h3>💾 Physical Data Blocks</h3>
+                    <div id="explorerBlocks" class="explorer-blocks">
+                        No blocks allocated.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            refreshDashboard();
+        });
+    </script>
+
+</body>
+</html>

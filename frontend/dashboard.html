@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inode File System Simulator</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>Inode File System Simulator</h1>
+            <nav class="page-navigation">
+    <a href="index.html" class="nav-link">🔗 Visual Explorer</a>
+    <a href="dashboard.html" class="nav-link active">📊 Detailed Dashboard</a>
+</nav>
+
+
+
+            <p>Visualizing UNIX file system management</p>
+        </div>
+        <span class="status">● Simulator Preview</span>
+    </header>
+
+    <main>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Inodes</p>
+                <h2 id="totalInodes">20</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Used Inodes</p>
+                <h2 id="usedInodes">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Blocks</p>
+                <h2>200</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Used Blocks</p>
+                <h2 id="usedBlocks">0</h2>
+            </div>
+        </section>
+        <!-- STORAGE USAGE -->
+<div class="panel storage-panel">
+    <h2>💾 Storage Usage</h2>
+
+    <div class="storage-info">
+        <span>Block Utilization</span>
+        <span id="storagePercentage">0%</span>
+    </div>
+
+    <div class="storage-track">
+        <div id="storageFill" class="storage-fill"></div>
+    </div>
+
+    <div class="storage-details">
+        <span id="storageUsed">0 Used</span>
+        <span id="storageFree">200 Free</span>
+    </div>
+</div>
+
+        <section class="panel">
+            <h2>File Operations</h2>
+
+            <div class="form-group">
+                <label>Filename</label>
+                <input type="text" id="filename"
+                       placeholder="Enter filename">
+            </div>
+
+            <div class="form-group">
+                <label>File Content</label>
+                <textarea id="fileContent"
+                          placeholder="Enter file content"></textarea>
+            </div>
+
+            <div class="buttons">
+                <button onclick="createFile()">Create File</button>
+                <button onclick="openFile()">Open File</button>
+                <button onclick="readFile()">Read File</button>
+                <button onclick="writeFile()">Write File</button>
+                <button onclick="deleteFile()">Delete File</button>
+                <button onclick="renameFile()">Rename File</button>
+            </div>
+
+            <p id="message">Ready to simulate file operations.</p>
+            <p id="output"></p>
+        </section>
+        <!-- LIVE SYSTEM ACTIVITY MONITOR -->
+<section class="panel">
+    <h2>⚡ Live System Activity</h2>
+
+    <div id="activityLog">
+        <p class="activity-item">
+            SYSTEM ONLINE — Waiting for file operations...
+        </p>
+    </div>
+</section>
+<!-- MINI TERMINAL -->
+<div class="panel terminal-panel">
+    <h2>⌨️ File System Terminal</h2>
+
+    <div id="terminalOutput" class="terminal-output">
+        <p class="terminal-line">
+            <span class="terminal-prompt">root@inode:~$</span>
+            File System Terminal Initialized...
+        </p>
+        <p class="terminal-success">
+            System ready. Waiting for commands.
+        </p>
+    </div>
+</div>
+
+        <section class="panel">
+            <h2>Inode Table</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Inode</th>
+                            <th>Filename</th>
+                            <th>File Size</th>
+                            <th>Permissions</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inodeTable">
+                        <tr>
+                            <td colspan="5">No files created yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Root Directory</h2>
+            <div id="directory" class="directory">
+                No directory entries.
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Data Block Allocation</h2>
+            <div id="blockGrid" class="block-grid"></div>
+
+            <div class="legend">
+                <span><i class="used"></i> Used block</span>
+                <span><i class="free"></i> Free block</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Inode Pointer Mapping</h2>
+            <div id="pointerMapping">
+                Select a file to view its pointer mapping.
+            </div>
+        </section>
+
+    </main>
+
+
+
+    <footer>
+        <p>Operating Systems Project | Inode-Based File System Simulator</p>
+    </footer>
+
+    <script src="script.js"></script>
+   
+    
+</body>
+</html>
